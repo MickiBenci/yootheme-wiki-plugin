@@ -41,7 +41,17 @@ Requires [Claude Code](https://claude.com/claude-code) and [`jq`](https://jqlang
 /plugin install yootheme-wiki@yootheme-wiki
 ```
 
-Update later with `/plugin marketplace update yootheme-wiki`.
+### Updating
+
+New versions are announced as [GitHub Releases](https://github.com/MickiBenci/yootheme-wiki-plugin/releases)
+with a changelog. To be notified, **Watch** this repository → *Custom* → *Releases*.
+
+To receive updates automatically, enable auto-update for this marketplace in `/plugin` →
+*Marketplaces* → `yootheme-wiki`. Otherwise update by hand:
+
+```text
+/plugin marketplace update yootheme-wiki
+```
 
 ## Usage
 

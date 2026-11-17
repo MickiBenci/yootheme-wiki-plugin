@@ -4,6 +4,16 @@ All notable changes to this plugin are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `scripts/release.sh` and a release workflow: tagging a version now creates the GitHub Release
+  with notes taken from this changelog.
+- README section on how to receive updates.
+
+### Fixed
+- CI now runs on pushes to `master`.
+
 ## [1.0.0] — 2026-11-17
 
 First public release as a Claude Code plugin.

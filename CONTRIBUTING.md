@@ -48,6 +48,11 @@ words and cites the file path so anyone with a licensed copy can verify the clai
 
 ## Releases
 
-Maintainers bump `version` in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`
-(CI checks they match), move the `Unreleased` changelog entries under the new version, and tag
-`vX.Y.Z`.
+1. List the changes under `## [Unreleased]` in `CHANGELOG.md`.
+2. Run `scripts/release.sh X.Y.Z` on a clean working tree. It bumps the version in both manifests,
+   moves the `Unreleased` entries under the new version, runs every check, commits and tags.
+3. `git push origin master --follow-tags`. The *Release* workflow verifies the tag against the
+   manifests and creates the GitHub Release with the changelog entries as notes.
+
+The version must change on every release: Claude Code caches installed plugins by version, so
+changes shipped without a new version never reach existing users.

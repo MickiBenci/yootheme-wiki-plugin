@@ -218,6 +218,8 @@ grep -rh "^status:" skills/builder/wiki --include="*.md" | sort | uniq -c
 
 ## Releasing
 
-1. Bump `version` in `.claude-plugin/plugin.json` (semver) and add a `CHANGELOG.md` entry.
-2. `bash tests/run.sh && bash scripts/lint-wiki.sh` must pass.
-3. Tag `vX.Y.Z` and push; users update with `/plugin marketplace update`.
+Record every user-visible change under `## [Unreleased]` in `CHANGELOG.md` as you make it. To
+release, run `scripts/release.sh X.Y.Z` (patch for wiki/validator fixes, minor for new pages,
+recipes or features, major for renamed skills or incompatible behaviour), then
+`git push origin master --follow-tags`; `.github/workflows/release.yml` creates the GitHub
+Release. Never ship changes without a version bump — installed plugins are cached by version.
