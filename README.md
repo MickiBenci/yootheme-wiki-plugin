@@ -22,7 +22,7 @@ Skills also trigger on their own when you ask Claude for something they cover.
 
 Under the hood:
 
-- **A knowledge base** (`skills/builder/wiki/`) of 67 pages — elements, prop families, concepts,
+- **A knowledge base** (`skills/builder/wiki/`) of 77 pages — elements, prop families, concepts,
   UIkit, importable recipes, source summaries and resolved issues — each tagged `verified`,
   `documented`, `inferred` or `contested`.
 - **A validator** (`skills/builder/scripts/validate.sh`) that catches the import-breaking mistakes

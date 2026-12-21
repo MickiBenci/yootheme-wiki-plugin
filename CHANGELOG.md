@@ -7,6 +7,12 @@ All notable changes to this plugin are documented here. The format follows
 ## [Unreleased]
 
 ### Added
+- Wiki: `concepts/custom-elements` (custom builder elements in a child theme) and
+  `concepts/flat-document-format` (nested vs flat serialisation, patch rules).
+- Wiki recipes: `faq-description-list`, `pricing-grid-filter`, `contact-with-map`,
+  `footer-multicolumn`, `team-grid`.
+- Wiki sources: `mcp-yootheme-connector`, `element-presets-catalogue`; issue `mcp-preset-validation`.
+- `builder` skill: new *Custom element* mode.
 - `scripts/release.sh` and a release workflow: tagging a version now creates the GitHub Release
   with notes taken from this changelog.
 - README section on how to receive updates.

@@ -73,6 +73,8 @@ Prop families are documented here **once** and linked from the element pages —
 | [[concepts/customizer-less-map]] | The two Customizer style mechanisms — physical `theme.<slug>.less` files vs the `styler.library.{id}` custom-style JSON (base theme + delta-only overrides) — plus the `@internal-fonts` Google Fonts gotcha | `verified` |
 | [[concepts/single-element-export-format]] | Root of a Library > Elements export is the element itself (`type: grid`…) plus `name`/`modified`/`version`; full default props; leaf items without `children` | `verified` |
 | [[concepts/library-import-version-check]] | Three Builder/Customizer Library import validators sharing one JS bundle; Element/Layout Library requires a string `version` per item — confirmed source of a real `TypeError: Invalid argument expected string` | `verified` |
+| [[concepts/custom-elements]] | Custom builder elements in a child theme: `<child>/builder/*/element.{php,json}` auto-loaded, `element.php` keys, `${builder.*}` prop reuse, template contract (`$attrs`), per-element JS via `Metadata` — with a GSAP element skeleton (`inferred`) | `verified` |
+| [[concepts/flat-document-format]] | The two Builder serialisation formats: nested (file import) vs flat keyed (MCP live editor). Conversion algorithms (flat↔nested), RFC 6902 patch pointer rules, preset insertion, and why MCP image URLs must not be stored in recipes | `verified` |
 
 _Wanted: the CSS override hierarchy ([[concepts/custom-css-boundary]], [[concepts/styling-hierarchy]],
 [[concepts/el-classes]] are referenced by the demo pages and still to write), template parts, the two
@@ -96,6 +98,11 @@ layout import/export formats, the sources API runtime (`packages/builder-source/
 | [[recipes/price-list-description-list]] | Price/menu lists with `title_leader`, from glowbar and balou | `verified` |
 | [[recipes/parallax-image-collage]] | Absolute-positioned parallax decorations plus `vw` image sizing, five demos | `verified` |
 | [[recipes/eyebrow-label]] | The label above a heading: `css` prop with `.el-element`, the `meta` slot, or the `tm-eyebrow` theme class | `verified` |
+| [[recipes/faq-description-list]] | FAQ page with `description_list` in a 1/4 + 3/4 two-column layout, categorised with `divider` rows — the Balou demo pattern (alternative to the accordion FAQ) | `verified` |
+| [[recipes/pricing-grid-filter]] | Filterable pricing grid (Monthly/Yearly tabs) with `grid.filter`, `grid_item.tags`, highlighted plan via `panel_style: "card-primary"` — DevStack pattern | `verified` |
+| [[recipes/contact-with-map]] | Contact page: `description_list layout: "grid-2"` for address/hours, `map` element with grayscale styling — Copper Hill pattern | `verified` |
+| [[recipes/footer-multicolumn]] | Footer with `newsletter`, 4 responsive nav columns, `list_item.icon` social links, `sticky: "reveal"`, dynamic-year script — Circle pattern | `verified` |
+| [[recipes/team-grid]] | Team photo grid with 3 responsive breakpoints (2→3→4 columns), `grid_item` as leaf, `meta` for the role, `item_animation` — District pattern | `verified` |
 
 ## Sources (`wiki/sources/`)
 
@@ -125,6 +132,8 @@ layout import/export formats, the sources API runtime (`packages/builder-source/
 | [[sources/how-to-create-style-json]] | User-confirmed real Customizer style export (truncated): the `style`/`less`/`modified`/`name` wrapper for `styler.library.{id}` | `verified` |
 | [[sources/style-export-sample]] | Second, complete real style export (base theme `joline`): confirms the wrapper is exactly 4 keys, `style` is the base theme id not a project slug, `less` is delta-only, and corrects the variable-validity rule | `verified` |
 | [[sources/grid-element-export]] | Real single-element export (`grid`): element-as-root, `name`/`modified`/`version` wrapper, full default props | `verified` |
+| [[sources/mcp-yootheme-connector]] | YOOtheme MCP connector exploration (2026-12-17): architecture (remote plugin, not a local server), standalone vs editor-session tools, 655 templates across 47 demos, flat document format, FAQ `description_list` observation | `verified` |
+| [[sources/element-presets-catalogue]] | Full MCP preset catalogue per element type: 7 accordion, 14 grid, 16 panel, 21 slideshow — IDs and names from `list_element_presets` | `verified` |
 
 ## Open issues (`wiki/issues/`)
 
@@ -137,3 +146,4 @@ layout import/export formats, the sources API runtime (`packages/builder-source/
 | [[issues/children-key-leaf-nodes]] | `children` wrongly required on every node incl. leaves; real exports omit it entirely on leaf nodes. Likely cause of a real import failure. **Resolved**: skill patched to v2.4.0 | `verified` |
 | [[issues/media-overlay-gradient-string]] | `media_overlay` held a `linear-gradient()` function instead of a plain colour — real, independent CSS bug, but source-level analysis now suggests it was probably not the actual cause of that session's `TypeError`. **Resolved**: skill patched to v2.4.1 | `verified` |
 | [[issues/root-format-object-not-array]] | Root wrongly prescribed as a bare array; 78/78 real files (77-file corpus + a user export) are always the `{"type":"layout",...}` object, zero exceptions. **Resolved and source-confirmed**: skill patched to v2.5.0, mechanism verified against `customizer.js` in [[concepts/library-import-version-check]] | `verified` |
+| [[issues/mcp-preset-validation]] | Proposal: use `get_element_preset` as a supplementary prop check (e.g. `grid.filter_animation` string vs boolean). No change to the canonical skills yet | `inferred` |

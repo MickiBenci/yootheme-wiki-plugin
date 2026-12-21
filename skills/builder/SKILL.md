@@ -56,6 +56,7 @@ produces plausible-but-wrong props (see *Common mistakes*) — it is not a sourc
 | "Make the LESS / theme styles for this preview" | LESS from preview (always both outputs) |
 | "Check / fix this builder JSON" | Validate only |
 | "A single importable element" (a grid, accordion… for Library → Elements) | Single element |
+| A child theme / a section too complex for native elements (GSAP, custom JS or markup) that must stay editable in the builder | Custom element |
 | The user states a fact or correction about YOOtheme behaviour | Observation capture |
 
 ## Shared workflow (both layout modes)
@@ -109,6 +110,26 @@ from [[concepts/single-element-export-format]]:
 - Inside a layout, the same element is just `type`/`props`/`children`: drop `name`/`modified`/`version`.
 - Save as `<slug>.json`. When the same content must also live in a page, generate both from one
   script so they stay identical.
+
+## Custom element
+
+For sections native elements cannot express (GSAP/ScrollTrigger, custom widgets): build a builder
+element in the child theme instead of an `html` element or a shortcode. Goal: the site editor
+changes texts and images from the builder panel, never code. Read
+`wiki/concepts/custom-elements.md` first — the verified loading rule
+(`<child>/builder/<type>/element.php`, child theme only), `element.php` keys, `${builder.*}` prop
+references, the template contract (always pass `$attrs`) and per-element scripts via `Metadata`.
+
+- **The type key must be new**: `grid`/`grid_item` → `custom_grid`/`custom_grid_item` (the `title`
+  is free). Never reuse a native key.
+- **Fork** a native element when the section is "native + extra" (e.g. a GSAP grid = fork of `grid`
+  + `grid_item` plus effect fields): copy it from the user's theme source
+  (`packages/builder/elements/`), apply the rename checklist in the concept page, add only the new
+  fields and markup.
+- **From scratch** (start from `html/`) when native options are irrelevant: declare only the fields
+  the editor needs.
+- Layout JSON uses `{"type":"custom_grid", …}` like a native node; whitelist custom types when
+  validating.
 
 ## LESS from preview
 
