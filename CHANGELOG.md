@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-21
+
 ### Added
 - Wiki: `concepts/uikit-first-styling` — rule and decision ladder to avoid custom CSS classes in
   favour of props, UIkit classes and Customizer values; `builder` skill gets a *Styling rules*

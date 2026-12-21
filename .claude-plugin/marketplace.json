@@ -12,7 +12,7 @@
       "name": "yootheme-wiki",
       "source": "./",
       "description": "Generate importable YOOtheme Pro builder JSON (layouts, single elements, Customizer styles) from a verified knowledge base, and validate it before import.",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "development",
       "keywords": [
         "yootheme",
