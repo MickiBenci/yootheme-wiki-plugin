@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.0] — 2026-12-21
+
 ### Added
 - `scripts/validate.sh` warns on custom (non-`uk-`/`tm-`) classes in the `class` prop, with a fixture
   and a test in `tests/run.sh`.
