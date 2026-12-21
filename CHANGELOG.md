@@ -6,6 +6,8 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-21
+
 ### Added
 - Wiki: `concepts/custom-elements` (custom builder elements in a child theme) and
   `concepts/flat-document-format` (nested vs flat serialisation, patch rules).
