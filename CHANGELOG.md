@@ -6,6 +6,19 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- `scripts/validate.sh` warns on custom (non-`uk-`/`tm-`) classes in the `class` prop, with a fixture
+  and a test in `tests/run.sh`.
+- Line-number index at the top of `json-schema/references/element-types.md`
+  (`scripts/element-types-index.sh` regenerates it), so only the needed element is read.
+- `builder` skill: check that the sibling skills exist before starting.
+
+### Changed
+- `builder` SKILL.md reduced from 300 to ~190 lines: the LESS, Single element and Custom element
+  procedures moved to `skills/builder/modes/`, loaded only when the mode is used.
+- Skill description now covers custom builder elements, GSAP sections and UIkit classes.
+- *Common mistakes* and *Red flags* merged into one section.
+
 ## [1.2.0] — 2026-12-21
 
 ### Added

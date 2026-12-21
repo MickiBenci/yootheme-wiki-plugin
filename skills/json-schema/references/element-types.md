@@ -8,6 +8,58 @@
 
 ---
 
+<!-- INDEX:BEGIN -->
+> Index (line numbers of this file) — read a section with `offset`/`limit` instead of the whole file.
+
+| Section | Line |
+|---|---|
+| ⚠️ RULE — always prefer native elements | 63 |
+| Global props — present on every element | 95 |
+| 1. Structural elements | 120 |
+| `section` | 122 |
+| `row` | 176 |
+| `column` | 228 |
+| `fragment` | 261 |
+| 2. Text and basic media | 277 |
+| `headline` | 279 |
+| `text` | 313 |
+| `image` | 339 |
+| `icon` | 373 |
+| `divider` | 398 |
+| `code` | 421 |
+| `html` ⚠️ LAST RESORT | 437 |
+| 3. Interactive UI | 453 |
+| `button` + `button_item` | 455 |
+| `accordion` + `accordion_item` | 498 |
+| `alert` | 537 |
+| `quotation` | 565 |
+| `countdown` | 590 |
+| 4. Cards and display | 620 |
+| `panel` | 622 |
+| `overlay` | 683 |
+| 5. Grids and lists | 732 |
+| `grid` + `grid_item` | 734 |
+| `gallery` + `gallery_item` | 812 |
+| `list` + `list_item` | 859 |
+| `description_list` + `description_list_item` | 908 |
+| 6. Sliders and carousels | 956 |
+| `slideshow` + `slideshow_item` | 958 |
+| `panel-slider` + `panel-slider_item` | 1028 |
+| `overlay-slider` + `overlay-slider_item` | 1096 |
+| 7. Navigation and tabs | 1152 |
+| `nav` + `nav_item` | 1154 |
+| `subnav` + `subnav_item` | 1199 |
+| `switcher` + `switcher_item` | 1232 |
+| 8. Media and interactive | 1274 |
+| `video` | 1276 |
+| `social` + `social_item` | 1313 |
+| `map` + `map_item` | 1350 |
+| `popover` + `popover_item` | 1397 |
+| 9. Utilities | 1437 |
+| `totop` | 1439 |
+| `table` + `table_item` | 1455 |
+<!-- INDEX:END -->
+
 ## ⚠️ RULE — always prefer native elements
 
 **Do NOT use `html` or raw HTML in `content` when a native element exists.**

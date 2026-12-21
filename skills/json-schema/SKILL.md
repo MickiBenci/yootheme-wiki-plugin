@@ -123,6 +123,7 @@ idea — generate **the builder JSON directly**, without going through an HTML p
 4. **Generate the JSON**: root `layout` object (see above), copy taken from the prompt; any
    invented placeholder must be declared as such to the user. For every element emitted, check its
    props in `references/element-types.md` — never props from memory.
+   The file has a line-number index at the top: read only the needed section with `offset`/`limit`.
 5. **Validate** with the Import validation checklist and the mechanical check (below), then save
    to a `.json` file ready for import.
 

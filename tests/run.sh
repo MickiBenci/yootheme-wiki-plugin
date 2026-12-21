@@ -10,4 +10,6 @@ done
 for f in "$here"/fixtures/invalid/*.json; do
   if bash "$validate" --quiet "$f" >/dev/null; then echo "FAIL (expected error): $f"; fail=1; fi
 done
+out="$(bash "$validate" "$here/fixtures/valid/custom-class-warning.json")"
+grep -q "custom class" <<<"$out" || { echo "FAIL (expected custom-class warning)"; echo "$out"; fail=1; }
 [[ $fail -eq 0 ]] && echo "All validator tests passed." || exit 1

@@ -72,6 +72,10 @@ def node_checks($root):
          ($node | P | to_entries[] | select(.key | test("^width_")) | select((.value | type) == "string" and .value != "" and (.value | valid_fraction | not))
            | "ERROR\tcolumn.\(.key) = \"\(.value)\" is not a valid UIkit width")
        else empty end),
+      (if ($node.props | type) == "object" and ($node.props.class | type) == "string" then
+         ([$node.props.class | split(" ")[] | select(. != "" and (startswith("uk-") | not) and (startswith("tm-") | not))] ) as $custom
+         | (if ($custom | length) > 0 then "WARN\tcustom class(es) on a \($t) node: \($custom | join(" ")) — prefer props or UIkit classes (concepts/uikit-first-styling)" else empty end)
+       else empty end),
       (if ($node | has("name")) and ($t != "section") and ($t != "layout") and ($node != $root)
          then "WARN\t\"name\" on a \($t) node — real exports name almost only sections" else empty end)
   );

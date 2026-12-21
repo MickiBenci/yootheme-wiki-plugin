@@ -29,6 +29,7 @@ skills/
       sources/            # one summary page per ingested source
       issues/             # gotchas, contradictions, undocumented behaviour
     examples/             # real export samples (sanitised)
+    modes/                # procedures for the rarer modes (LESS, single element, custom element)
     scripts/validate.sh   # mechanical import checks
   json-schema/            # canonical baseline: node hierarchy, element types, serialisation
   animations/             # canonical baseline: scrollspy, parallax, effects
@@ -205,6 +206,9 @@ bash tests/run.sh
 
 # Validate a generated file
 bash skills/builder/scripts/validate.sh path/to/file.json
+
+# Regenerate the line-number index of json-schema/references/element-types.md (after editing it)
+bash scripts/element-types-index.sh
 
 # Wiki lint (broken links, orphans, frontmatter, index coverage)
 bash scripts/lint-wiki.sh
