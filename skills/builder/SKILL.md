@@ -59,6 +59,16 @@ produces plausible-but-wrong props (see *Common mistakes*) — it is not a sourc
 | A child theme / a section too complex for native elements (GSAP, custom JS or markup) that must stay editable in the builder | Custom element |
 | The user states a fact or correction about YOOtheme behaviour | Observation capture |
 
+## Styling rules — UIkit first, custom classes last
+
+Applies to every mode (layouts, single elements, custom elements). Read
+`wiki/concepts/uikit-first-styling.md`. Decision ladder, stop at the first rung that works:
+**element prop → UIkit class in the `class` prop → Customizer/LESS value → the element's `css` field
+(`.el-element`) → a custom class**. Never invent class names like `hero-title`; never copy an HTML
+preview's classes. In custom-element templates use `uk-*` classes; any unavoidable custom class gets
+a project prefix + BEM and a one-line justification in your outline. Run the advisory check in that
+page on every layout and report the custom classes that remain.
+
 ## Shared workflow (both layout modes)
 
 1. Read `index.md` to locate the relevant pages.
@@ -130,6 +140,9 @@ references, the template contract (always pass `$attrs`) and per-element scripts
   the editor needs.
 - Layout JSON uses `{"type":"custom_grid", …}` like a native node; whitelist custom types when
   validating.
+- Follow *Styling rules*: `uk-*` classes in templates, prefixed + BEM for the rest, a per-element
+  stylesheet enqueued from the template, idempotent JS that survives builder re-renders (see
+  *Lessons from a production child theme* in the concept page), and `php -l` after every PHP edit.
 
 ## LESS from preview
 

@@ -14,7 +14,7 @@ and checking the results against 80 real exports.
 
 | Skill | Invoke | Use it for |
 |---|---|---|
-| `builder` | `/yootheme-wiki:builder` | Layouts from a brief or an HTML page, single Library elements, LESS + Customizer `style.json` from a preview, validating/fixing JSON, recording YOOtheme behaviour you observe |
+| `builder` | `/yootheme-wiki:builder` | Layouts from a brief or an HTML page, single Library elements, **custom builder elements** for a child theme (forked from a native element or built from scratch, e.g. a GSAP section the editor can still change from the builder panel), LESS + Customizer `style.json` from a preview, validating/fixing JSON, recording YOOtheme behaviour you observe |
 | `json-schema` | `/yootheme-wiki:json-schema` | Reading, explaining and debugging builder JSON; full element and prop reference |
 | `animations` | `/yootheme-wiki:animations` | Scrollspy entrances, staggered grids, parallax, SVG stroke, Ken Burns |
 
@@ -22,9 +22,12 @@ Skills also trigger on their own when you ask Claude for something they cover.
 
 Under the hood:
 
-- **A knowledge base** (`skills/builder/wiki/`) of 77 pages — elements, prop families, concepts,
+- **A knowledge base** (`skills/builder/wiki/`) of 79 pages — elements, prop families, concepts,
   UIkit, importable recipes, source summaries and resolved issues — each tagged `verified`,
   `documented`, `inferred` or `contested`.
+- **UIkit-first styling rules**: everything the plugin generates reaches for an element prop, then a
+  UIkit class, then a Customizer value, and only last for a custom CSS class (prefixed and scoped).
+  See `skills/builder/wiki/concepts/uikit-first-styling.md`.
 - **A validator** (`skills/builder/scripts/validate.sh`) that catches the import-breaking mistakes
   above for layouts, single elements and style files. Zero false positives on 80 real YOOtheme
   exports.

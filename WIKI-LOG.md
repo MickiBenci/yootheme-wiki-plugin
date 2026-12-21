@@ -384,3 +384,7 @@ New page [[sources/yootheme-pro-5.0.53-source]]. Pages updated: `props/advanced-
 ## [2026-12-21] refactor | Sync with the maintainers' wiki (2026-11-18 → 2026-12-17)
 
 Ported 10 pages: [[concepts/custom-elements]], [[concepts/flat-document-format]], five recipes ([[recipes/faq-description-list]], [[recipes/pricing-grid-filter]], [[recipes/contact-with-map]], [[recipes/footer-multicolumn]], [[recipes/team-grid]]), [[sources/mcp-yootheme-connector]], [[sources/element-presets-catalogue]], [[issues/mcp-preset-validation]]. Translated Italian prose to English, removed a project name; `index.md` and the *Custom element* mode in `SKILL.md` updated. Client-specific source page left out.
+
+## [2026-12-21] ingest | Observation — custom elements in a production child theme
+
+Read a real child theme with seven custom elements (GSAP/ScrollTrigger sections included). New pages [[sources/observation-custom-elements-production]] and [[concepts/uikit-first-styling]]; [[concepts/custom-elements]] gained *Lessons from a production child theme*; `index.md`, `SKILL.md` (*Styling rules*, Custom element mode) and README updated. No contradictions.

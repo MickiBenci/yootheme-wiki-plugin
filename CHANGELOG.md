@@ -6,6 +6,15 @@ All notable changes to this plugin are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Wiki: `concepts/uikit-first-styling` — rule and decision ladder to avoid custom CSS classes in
+  favour of props, UIkit classes and Customizer values; `builder` skill gets a *Styling rules*
+  section.
+- Wiki: *Lessons from a production child theme* in `concepts/custom-elements` (parent/child pairs,
+  per-element CSS, idempotent GSAP init in the builder preview, `content.php`, image helper) and
+  source page `sources/observation-custom-elements-production`.
+- README: custom elements and UIkit-first rules.
+
 ## [1.1.0] — 2026-12-21
 
 ### Added

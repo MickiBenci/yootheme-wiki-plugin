@@ -3,9 +3,9 @@ title: custom builder elements in a child theme
 type: concept
 status: verified
 yootheme_version: "5.0.53"
-sources: ["[[sources/yootheme-pro-5.0.53-source]]", "raw/observations/2026-11-18-custom-element-type-key.md"]
+sources: ["[[sources/yootheme-pro-5.0.53-source]]", "raw/observations/2026-11-18-custom-element-type-key.md", "[[sources/observation-custom-elements-production]]"]
 tags: [concept, builder, child-theme, custom-element, php, gsap]
-updated: 2026-11-18
+updated: 2026-12-21
 ---
 
 # Custom builder elements in a child theme
@@ -237,6 +237,68 @@ the data attribute. Keep `prefers-reduced-motion` and the YOOtheme editor previe
 Customizer iframe the builder re-renders nodes, so re-init on `DOMContentLoaded` alone may miss them
 (`inferred`, to verify). The CDN version above is an example; pin whatever the project uses.
 
+## Lessons from a production child theme (`verified`)
+
+Observed on a real YOOtheme Pro 5 install with seven custom elements, see
+[[sources/observation-custom-elements-production]].
+
+**Multi-item elements are parent/child pairs.** Parent: `'container' => true`, a
+`placeholder.children` list of `['type' => '<child_type>', 'props' => …]`, and a `content` field of
+`'type' => 'content-items'` with `'item' => '<child_type>'`, `'title' => '<prop shown in the list>'`
+and an optional `'media' => ['type' => 'image', 'item' => ['caption' => 'title', 'image' => 'src']]`
+(drag-and-drop images into items). Child: no `element`/`container` keys, its own `fields`, and
+`'name' => '${builder.nameItem}'`, `'status' => '${builder.statusItem}'` instead of the parent's. The
+template iterates `$children` and reads `$child->props`. Filter disabled items in `transforms.render`:
+
+```php
+'render' => function ($node) {
+    $node->children = array_values(array_filter(
+        $node->children, fn($c) => ($c->props['status'] ?? '') !== 'disabled'));
+    return (bool) $node->children;   // false = render nothing
+},
+```
+
+**`transforms.render` returning `false` hides the element** — use it for "no title and no image yet"
+so a freshly dropped element does not print an empty shell.
+
+**Per-element stylesheet, loaded only where used.** Keep `builder/<type>/css/style.css`, register
+`wp_register_style("el-<type>", …, filemtime($file))` for each one in a `wp_enqueue_scripts` hook
+(`glob(.../builder/*/css/style.css)`), and call `wp_enqueue_style('el-<type>')` at the top of the
+element's `template.php`. Ten instances load the file once; pages without the element load nothing.
+Version assets with `filemtime()`. Follow [[concepts/uikit-first-styling]]: UIkit classes first,
+prefixed + BEM for what is left, tokens in `--prefix-*` variables or the Customizer.
+
+**JS must be idempotent and survive builder re-renders.** Inside the Customizer preview iframe the
+builder redraws a node as a *new* DOM element, so a one-shot `DOMContentLoaded` init misses it.
+What worked: an `initX(root)` per element that sets `root.dataset.<prefix>Ready` and returns early if
+already set; a `scan(document)` on boot; and, only when `window.self !== window.top` (inside the
+preview), a `MutationObserver` on `document.body` that scans newly added nodes. Also:
+
+- `gsap.registerPlugin(ScrollTrigger)` once; `gsap.matchMedia()` with a condition such as
+  `(min-width: 901px) and (prefers-reduced-motion: no-preference)` so mobile/reduced-motion users get
+  a static layout (the markup must already be readable without JS).
+- Skip pinned/scrub timelines inside the builder preview; they fight the editor's own scrolling.
+- `ScrollTrigger.refresh()` on `window.load` (images change heights); `ignoreMobileResize: true`.
+- Scripts loaded with `defer` run **before** `DOMContentLoaded`: boot on `DOMContentLoaded` so GSAP
+  from a CDN is already defined. Add a `js` class on `<html>` and hide-before-reveal states only under
+  it, so no-JS visitors still see the content.
+
+**`content.php` is not optional.** It is the plain-HTML version of the element used by search and the
+builder "content" context; give it the semantic tags (`h1`, `p`, `img`), not the decorative markup.
+
+**Images:** `$this->el('image', ['src' => …, 'alt' => …, 'thumbnail' => true, 'width' => 1200,
+'sizes' => '(max-width: 720px) 100vw, 42vw', 'loading' => false])` gets YOOtheme's resizing and
+`srcset`; `'loading' => false` + `'fetchpriority' => 'high'` for the above-the-fold hero. Render with
+`<?= $image($props) ?>`.
+
+**Declare editor-friendly fields:** a `label` and a `description` on every field (what it does, not
+what it is), `'source' => true` for anything dynamic content may fill, and keep line breaks as an
+explicit convention (`<br>` in a text field, noted in the description).
+
+**Workflow when files auto-upload (SFTP/deploy on save):** run `php -l <file>` before considering a
+PHP edit done — a syntax error in an element or `functions.php` breaks the whole front end — and
+`node --check` for JS. Reload the Customizer after adding or renaming an element.
+
 ## Gotchas
 
 - Works **only when a child theme is active**; on the parent theme nothing is scanned.
@@ -250,4 +312,4 @@ Customizer iframe the builder re-renders nodes, so re-init on `DOMContentLoaded`
 ## Related
 
 [[sources/yootheme-pro-5.0.53-source]] · [[concepts/customizer-less-map]] (the other child-theme hook:
-`less/theme.<slug>.less`) · [[props/advanced-group]] · [[concepts/dynamic-content]]
+`less/theme.<slug>.less`) · [[props/advanced-group]] · [[concepts/dynamic-content]] · [[concepts/uikit-first-styling]]

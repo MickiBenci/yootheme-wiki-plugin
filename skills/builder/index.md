@@ -73,7 +73,8 @@ Prop families are documented here **once** and linked from the element pages —
 | [[concepts/customizer-less-map]] | The two Customizer style mechanisms — physical `theme.<slug>.less` files vs the `styler.library.{id}` custom-style JSON (base theme + delta-only overrides) — plus the `@internal-fonts` Google Fonts gotcha | `verified` |
 | [[concepts/single-element-export-format]] | Root of a Library > Elements export is the element itself (`type: grid`…) plus `name`/`modified`/`version`; full default props; leaf items without `children` | `verified` |
 | [[concepts/library-import-version-check]] | Three Builder/Customizer Library import validators sharing one JS bundle; Element/Layout Library requires a string `version` per item — confirmed source of a real `TypeError: Invalid argument expected string` | `verified` |
-| [[concepts/custom-elements]] | Custom builder elements in a child theme: `<child>/builder/*/element.{php,json}` auto-loaded, `element.php` keys, `${builder.*}` prop reuse, template contract (`$attrs`), per-element JS via `Metadata` — with a GSAP element skeleton (`inferred`) | `verified` |
+| [[concepts/custom-elements]] | Custom builder elements in a child theme: `<child>/builder/*/element.{php,json}` auto-loaded, `element.php` keys, `${builder.*}` prop reuse, fork vs from-scratch, template contract (`$attrs`), parent/child pairs, per-element CSS, idempotent GSAP init, GSAP skeleton (`inferred`) | `verified` |
+| [[concepts/uikit-first-styling]] | Rule: custom CSS classes last. Decision ladder (prop → UIkit class → Customizer value → scoped `css` field → prefixed custom class), UIkit utility cheat-sheet, rules for custom-element templates, advisory `jq` check | `documented` |
 | [[concepts/flat-document-format]] | The two Builder serialisation formats: nested (file import) vs flat keyed (MCP live editor). Conversion algorithms (flat↔nested), RFC 6902 patch pointer rules, preset insertion, and why MCP image URLs must not be stored in recipes | `verified` |
 
 _Wanted: the CSS override hierarchy ([[concepts/custom-css-boundary]], [[concepts/styling-hierarchy]],
@@ -133,6 +134,7 @@ layout import/export formats, the sources API runtime (`packages/builder-source/
 | [[sources/style-export-sample]] | Second, complete real style export (base theme `joline`): confirms the wrapper is exactly 4 keys, `style` is the base theme id not a project slug, `less` is delta-only, and corrects the variable-validity rule | `verified` |
 | [[sources/grid-element-export]] | Real single-element export (`grid`): element-as-root, `name`/`modified`/`version` wrapper, full default props | `verified` |
 | [[sources/mcp-yootheme-connector]] | YOOtheme MCP connector exploration (2026-12-17): architecture (remote plugin, not a local server), standalone vs editor-session tools, 655 templates across 47 demos, flat document format, FAQ `description_list` observation | `verified` |
+| [[sources/observation-custom-elements-production]] | Seven custom elements built on a real YOOtheme Pro 5 install: parent/child pairs, per-element CSS, idempotent GSAP init in the builder preview, `content.php`, image helper — folded into [[concepts/custom-elements]] | `verified` |
 | [[sources/element-presets-catalogue]] | Full MCP preset catalogue per element type: 7 accordion, 14 grid, 16 panel, 21 slideshow — IDs and names from `list_element_presets` | `verified` |
 
 ## Open issues (`wiki/issues/`)
